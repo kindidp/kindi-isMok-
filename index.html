@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mixtape Profil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Permanent+Marker&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--hitam:#171412;--kertas:#e9e0c9;--merah:#c7361f;--kuning:#f2b705;--biru:#1f5f74}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--hitam);color:var(--kertas);font:16px/1.6 "Courier Prime",monospace}
+.wadah{width:min(900px,100% - 32px);margin:auto}
+h1,h2{font-family:"Rubik Mono One",Impact,sans-serif;line-height:1.2;overflow-wrap:anywhere}
+.spidol{font-family:"Permanent Marker",cursive}
+nav{position:sticky;top:0;z-index:5;background:var(--merah);border-bottom:4px solid var(--kuning)}
+nav .wadah{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:10px 0}
+nav a{color:#fff;text-decoration:none;font-weight:700}
+nav a:hover{text-decoration:underline wavy}
+:focus-visible{outline:3px solid #6fe0ff;outline-offset:3px}
+header{padding:56px 0;text-align:center}
+.stiker{display:inline-block;background:var(--kuning);color:var(--hitam);padding:4px 14px;transform:rotate(-3deg)}
+h1{font-size:clamp(2rem,9vw,4.2rem);margin:20px 0 8px;text-shadow:4px 4px 0 var(--merah)}
+
+.kaset{max-width:440px;margin:32px auto 20px;background:var(--biru);border:4px solid var(--kertas);border-radius:16px;padding:18px}
+.label{background:var(--kertas);color:var(--hitam);border-radius:8px;padding:12px;border-top:14px solid var(--merah)}
+.jendela{display:flex;justify-content:space-around;align-items:center;background:var(--hitam);border-radius:50px;padding:10px;margin-top:10px}
+.roda{width:52px;height:52px;border-radius:50%;border:8px dashed var(--kertas)}
+.pita{color:var(--kuning);font-weight:700}
+.main .roda{animation:putar 2s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+button{font:700 1rem "Courier Prime",monospace;cursor:pointer;background:var(--kuning);color:var(--hitam);border:3px solid var(--hitam);padding:10px 20px;box-shadow:4px 4px 0 var(--merah)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--merah)}
+
+section{padding:52px 0;scroll-margin-top:50px}
+h2{font-size:clamp(1.3rem,5vw,2rem);margin-bottom:24px;color:var(--kuning)}
+.kertas{background:var(--kertas);color:var(--hitam);padding:26px 20px;position:relative;box-shadow:8px 8px 0 var(--merah);transform:rotate(-.6deg)}
+.kertas::before{content:"";position:absolute;top:-12px;left:calc(50% - 55px);width:110px;height:26px;background:rgba(242,183,5,.75);transform:rotate(2deg)}
+.data div{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:9px 0;border-bottom:2px dashed #8d8168}
+dt{font-weight:700}
+dd{overflow-wrap:anywhere}
+.chip{display:flex;flex-wrap:wrap;gap:12px;list-style:none}
+.chip li{border:3px solid var(--kertas);padding:8px 16px;transform:rotate(-2deg)}
+.chip li:nth-child(even){background:var(--merah);transform:rotate(2deg)}
+.sisi{display:flex;gap:12px;margin-bottom:22px}
+button[aria-pressed="false"]{background:var(--kertas);box-shadow:none}
+#lagu{list-style:none}
+#lagu button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:none;color:var(--kertas);border:0;border-bottom:2px dashed #6d6253;box-shadow:none;padding:14px 4px}
+#lagu button:hover,#lagu button.dipilih{color:var(--kuning)}
+#catatan{margin-top:18px;color:var(--kuning);min-height:1.6em}
+.tiket{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.tiket article{background:var(--kuning);color:var(--hitam);padding:18px;border-left:8px dotted var(--hitam)}
+footer{background:var(--merah);color:#fff;text-align:center;padding:28px 0}
+@media(max-width:480px){.data div{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.main .roda{animation:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigasi">
+  <div class="wadah">
+    <a href="#profil">Profil</a>
+    <a href="#hobi">Hobi</a>
+    <a href="#mixtape">Mixtape</a>
+    <a href="#cerita">Cerita</a>
+    <a href="#kon.tak">Kontak</a>
+  </div>
+</nav>
+
+<header class="wadah">
+  <span class="stiker spidol">Data &amp; Diriku</span>
+  <h1 data-isi="nama">Alkndi Falah Akbar De Prapza</h1>
+  <p class="spidol" data-isi="slogan">Tiada hari tanpa ngopss</p>
+  <div class="kaset" id="kaset">
+    <div class="label">
+      <p class="spidol">Mixtape: Kisah <span data-isi="panggilan">Kindiii</span></p>
+      <div class="jendela" aria-hidden="true"><div class="roda"></div><span class="pita">C-60</span><div class="roda"></div></div>
+    </div>
+  </div>
+  <button type="button" id="putar">▶ Putar Kaset</button>
+</header>
+
+<main>
+<section id="profil" class="wadah">
+  <h2>Data Personel</h2>
+  <div class="kertas">
+    <dl class="data" id="data"></dl>
+  </div>
+</section>
+
+<section id="hobi" class="wadah">
+  <h2>Hobi &amp; Skill</h2>
+  <ul class="chip" id="daftar-hobi"></ul>
+</section>
+
+<section id="mixtape" class="wadah">
+  <h2>Rak Kaset Inspirasi</h2>
+  <div class="sisi">
+    <button type="button" data-sisi="A" aria-pressed="true">Side A: 90-an</button>
+    <button type="button" data-sisi="B" aria-pressed="false">Side B: Skena Lain</button>
+  </div>
+  <ol id="lagu"></ol>
+  <p id="catatan" class="spidol" aria-live="polite"></p>
+</section>
+
+<section id="cerita" class="wadah">
+  <h2>Tur Perjalanan</h2>
+  <div class="tiket">
+    <article><b>PANGGUNG 1</b><p>(Nama SD)<br>(Tahun)</p></article>
+    <article><b>PANGGUNG 2</b><p>(Nama SMP)<br>(Tahun)</p></article>
+    <article><b>PANGGUNG 3</b><p>(Nama SMA/SMK)<br>(Tahun)</p></article>
+  </div>
+</section>
+
+<section id="kontak" class="wadah">
+  <h2>Kontak</h2>
+  <div class="kertas">
+    <p>Email: (Email)</p>
+    <p>Instagram: (Username Instagram)</p>
+    <p>GitHub: (Username GitHub)</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="spidol">Dibuat oleh <span data-isi="nama">(Nama)</span>, diiringi kaset kesayangan.</p>
+</footer>
+
+<script>
+// ===== UBAH DATA DI SINI =====
+const profil = {
+  nama: "(Nama)",
+  panggilan: "(Nama Panggilan)",
+  slogan: "(Slogan Hidup)",
+  biodata: {
+    "Nama Lengkap": "(Nama Lengkap)",
+    "Kelas": "(Kelas)",
+    "TTL": "(Tempat, Tanggal Lahir)",
+    "Umur": "(Umur)",
+    "Jenis Kelamin": "(Jenis Kelamin)",
+    "Sekolah": "(Nama Sekolah)",
+    "Domisili": "(Kota)",
+    "Cita-cita": "(Cita-cita)",
+    "Tentang Saya": "(Ceritakan dirimu secara singkat)"
+  },
+  hobi: ["(Hobi 1)", "(Hobi 2)", "(Skill 1)", "(Skill 2)"]
+};
+
+// Band inspirasi: [nama band, catatan]
+const kaset = {
+  A: [["Slank", "(Kenapa kamu suka band ini?)"],
+      ["Dewa 19", "(Lagu favoritmu)"],
+      ["Padi", "(Kenangan saat mendengarkannya)"]],
+  B: [["The Adams", "(Kenapa kamu suka band ini?)"],
+      ["Rumahsakit", "(Lagu favoritmu)"],
+      ["(Band Favoritmu)", "(Ceritamu)"]]
+};
+// =============================
+
+// Menampilkan data profil
+document.querySelectorAll("[data-isi]").forEach(el => el.textContent = profil[el.dataset.isi]);
+
+function buat(tag, teks) {
+  const el = document.createElement(tag);
+  el.textContent = teks;
+  return el;
+}
+for (const [judul, isi] of Object.entries(profil.biodata)) {
+  const baris = document.createElement("div");
+  baris.append(buat("dt", judul), buat("dd", isi));
+  document.getElementById("data").append(baris);
+}
+profil.hobi.forEach(h => document.getElementById("daftar-hobi").append(buat("li", h)));
+
+// Tombol putar kaset
+const tombolPutar = document.getElementById("putar");
+tombolPutar.addEventListener("click", () => {
+  const main = document.getElementById("kaset").classList.toggle("main");
+  tombolPutar.textContent = main ? "⏸ Jeda Kaset" : "▶ Putar Kaset";
+});
+
+// Ganti Side A / Side B
+const daftar = document.getElementById("lagu");
+const catatan = document.getElementById("catatan");
+function tampilkan(sisi) {
+  daftar.innerHTML = "";
+  catatan.textContent = "Pilih salah satu band.";
+  kaset[sisi].forEach(([band, cerita], i) => {
+    const li = document.createElement("li");
+    const tombol = document.createElement("button");
+    tombol.type = "button";
+    tombol.append(buat("span", `${sisi}${i + 1}. ${band}`), buat("span", "▶"));
+    tombol.addEventListener("click", () => {
+      daftar.querySelectorAll("button").forEach(b => b.classList.remove("dipilih"));
+      tombol.classList.add("dipilih");
+      catatan.textContent = `${band}: ${cerita}`;
+    });
+    li.append(tombol);
+    daftar.append(li);
+  });
+  document.querySelectorAll("[data-sisi]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sisi === sisi));
+}
+document.querySelectorAll("[data-sisi]").forEach(b => b.addEventListener("click", () => tampilkan(b.dataset.sisi)));
+tampilkan("A");
+</script>
+</body>
+</html>
